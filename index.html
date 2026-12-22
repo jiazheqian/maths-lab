@@ -454,7 +454,7 @@ surd3(lv){
  if(it==4){const k=R(2,3),c=R(1,3),m=k*k*b,t=(1+c*k),e=`(${SR(b)} + ${c==1?'':c}${SR(m)})<sup>2</sup>`;return{...surdQ([[t*t*b,1]]),q:[`Work out&nbsp; ${e}`,`计算：${e}`],sol:[S2(`Simplify inside: ${c==1?'':c}√${m} = ${SS(c*k,b)}`,`先化简括号里：${c==1?'':c}√${m} = ${SS(c*k,b)}`),S2(`So the bracket is √${b} + ${SS(c*k,b)} = ${SS(t,b)}`,`括号 = √${b} + ${SS(c*k,b)} = ${SS(t,b)}`),`(${SS(t,b)})² = ${t*t} × ${b} = ${t*t*b}`]}}
  if(it==0){const a=R(1,8),sg=P([1,-1]),e=`(${a} ${sg<0?'−':'+'} ${SR(b)})<sup>2</sup>`;return{...surdQ([[a*a+b,1],[2*a*sg,b]]),q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],sol:[S2('(a ± b)² = a² ± 2ab + b² — do not forget the middle term','(a ± b)² = a² ± 2ab + b²，别漏掉中间项'),`${a*a} ${sg<0?'−':'+'} ${2*a}√${b} + ${b}`,SSum([[a*a+b,1],[2*a*sg,b]])]}}
  if(it==1){const c=R(1,5),e=`(${SR(b)} + ${c})<sup>2</sup> + (${SR(b)} − ${c})<sup>2</sup>`;return{...surdQ([[2*b+2*c*c,1]]),q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],sol:[`(${b} + ${2*c}√${b} + ${c*c}) + (${b} − ${2*c}√${b} + ${c*c})`,S2(`The √${b} terms cancel: ${b+c*c} + ${b+c*c} = ${2*b+2*c*c}`,`√${b} 项互相抵消：${b+c*c} + ${b+c*c} = ${2*b+2*c*c}`)]}}
- const a=R(1,6),c=nz(-6,6),e=`(${a} + ${SR(b)})(${M(c)} + ${SR(b)})`;return{...surdQ([[a*c+b,1],[a+c,b]]),q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],sol:[S2('Multiply every term by every term','每一项乘每一项'),`${a} × ${B(c)} + ${a}√${b} + ${M(c)}√${b} + ${b}`,SSum([[a*c+b,1],[a+c,b]])]}},
+ const a=R(1,6),c=nz(-6,6),e=`(${a} + ${SR(b)})(${M(c)} + ${SR(b)})`;return{...surdQ([[a*c+b,1],[a+c,b]]),q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],sol:[S2('Multiply every term by every term','每一项乘每一项'),`${a} × ${B(c)} + ${a==1?'':a}√${b} ${c<0?'−':'+'} ${Math.abs(c)==1?'':Math.abs(c)}√${b} + ${b}`,SSum([[a*c+b,1],[a+c,b]])]}},
 quad(lv){const base={k:'expr',v:'x',fact:1,h:S2('Type it like (x + 2)(x − 5)','按 (x + 2)(x − 5) 的格式输入')},br=(m,n)=>`(${poly([[m,1],[n,0]])})`;
  const two=(p,q,lead)=>{const e=poly([[1,2],[p+q,1],[p*q,0]]),res=br(1,p)+br(1,q);return{...base,q:[`Factorise&nbsp; ${e}`,`因式分解：${e}`],a:`(x+(${p}))*(x+(${q}))`,show:res,sol:[...(lead||[]),S2(`Find two numbers that multiply to ${M(p*q)} and add to ${M(p+q)}`,`找两个数：积为 ${M(p*q)}，和为 ${M(p+q)}`),S2(`${M(p)} × ${B(q)} = ${M(p*q)},  ${M(p)} + ${B(q)} = ${M(p+q)}`,`${M(p)} × ${B(q)} = ${M(p*q)}，${M(p)} + ${B(q)} = ${M(p+q)}`),res]}};
  if(lv==1)return two(R(1,9),R(1,9));
@@ -472,7 +472,7 @@ fraceq(lv){
  if(lv==2){let b,d;do{b=R(2,7);d=R(2,7)}while(b==d);let x,p1,p2,a,c,s,cx;do{x=R(-6,12);p1=R(1,4);p2=R(1,4);a=nz(-9,9);c=nz(-9,9);s=P([1,-1]);cx=lcm(b,d)/b*p1+s*lcm(b,d)/d*p2}while(!cx);
   const N=d*(p1*x+a)+s*b*(p2*x+c),Dn=b*d,l=lcm(b,d),n1=poly([[p1,1],[a,0]]),n2=poly([[p2,1],[c,0]]),rl=Math.round(N*l/Dn),cc=l/b*a+s*l/d*c;
   const e=`${frc(n1,b)} ${s<0?'−':'+'} ${frc(n2,d)} = ${F(N,Dn)}`;
-  return{q:[`Solve&nbsp; ${e}`,`解方程：${e}`],a:x,sol:[S2(`Multiply every term by the LCM, ${l}`,`每一项都乘最小公倍数 ${l}`),`${l/b}(${n1}) ${s<0?'−':'+'} ${l/d}(${n2}) = ${M(rl)}`,S2(`Expand${s<0?' (the minus changes both signs in the second bracket)':''}: ${poly([[cx,1],[cc,0]])} = ${M(rl)}`,`展开${s<0?'（减号改变第二个括号里两项的符号）':''}：${poly([[cx,1],[cc,0]])} = ${M(rl)}`),`x = ${M(x)}`]}}
+  return{q:[`Solve&nbsp; ${e}`,`解方程：${e}`],a:x,sol:[S2(`Multiply every term by the LCM, ${l}`,`每一项都乘最小公倍数 ${l}`),`${l/b}(${n1}) ${s<0?'−':'+'} ${l/d}(${n2}) = ${M(rl)}`,S2(`Expand${s<0?' (the minus changes both signs in the second bracket)':''}: ${poly([[cx,1],[cc,0]])} = ${M(rl)}`,`展开${s<0?'（减号改变第二个括号里两项的符号）':''}：${poly([[cx,1],[cc,0]])} = ${M(rl)}`),`${poly([[cx,1]])} = ${M(rl-cc)}`,`x = ${M(x)}`]}}
  const it=R(0,2);
  if(it==0){let b,d,p,q,x,k,a,c;do{b=R(2,6);d=R(2,6);p=R(1,5);q=R(1,5);x=R(-6,10);k=R(-4,6);a=b*k-p*x;c=d*k-q*x}while(b==d||p*d==q*b||!a||!c);
   const n1=poly([[p,1],[a,0]]),n2=poly([[q,1],[c,0]]),l=lcm(b,d),e=`${frc(n1,b)} = ${frc(n2,d)}`;
@@ -483,7 +483,7 @@ fraceq(lv){
  const ds=P([[2,3,6],[5,4,10],[3,4,6],[2,5,10],[4,6,3]]),x=R(-4,12),ps=ds.map(()=>R(1,4)),as=ds.map(()=>nz(-8,8)),l=ds.reduce((m,v)=>lcm(m,v),1);
  let N=0;ds.forEach((d,i)=>{N+=(ps[i]*x+as[i])*(l/d)});const ns=ds.map((d,i)=>poly([[ps[i],1],[as[i],0]])),cx=sum(ds.map((d,i)=>ps[i]*l/d)),cc=sum(ds.map((d,i)=>as[i]*l/d));
  const e=`${ns.map((n,i)=>frc(n,ds[i])).join(' + ')} = ${F(N,l)}`;
- return{q:[`Solve&nbsp; ${e}`,`解方程：${e}`],a:x,sol:[S2(`Multiply every term by the LCM of ${ds.join(', ')}, which is ${l}`,`每一项都乘 ${ds.join('、')} 的最小公倍数 ${l}`),`${ds.map((d,i)=>`${l/d}(${ns[i]})`).join(' + ')} = ${M(N)}`,`${poly([[cx,1],[cc,0]])} = ${M(N)}`,`x = ${M(x)}`]}},
+ return{q:[`Solve&nbsp; ${e}`,`解方程：${e}`],a:x,sol:[S2(`Multiply every term by the LCM of ${ds.join(', ')}, which is ${l}`,`每一项都乘 ${ds.join('、')} 的最小公倍数 ${l}`),`${ds.map((d,i)=>`${l/d}(${ns[i]})`).join(' + ')} = ${M(N)}`,`${poly([[cx,1],[cc,0]])} = ${M(N)}`,`${poly([[cx,1]])} = ${M(N-cc)}`,`x = ${M(x)}`]}},
 subj1(lv){const sg=b=>b<0?'+':'−';
  if(lv==1){const a=R(2,9),b=nz(-12,12);
   if(R(0,1)){const e=`y = ${poly([[a,1],[b,0]])}`;return fin({...MX('x','y',`(y-(${b}))/${a}`,{y:[1,40]},frc(`y ${sg(b)} ${Math.abs(b)}`,a)),q:[`Make x the subject of&nbsp; ${e}`,`把公式 ${e} 变形，用 y 表示 x`],sol:[S2(`${b<0?'Add '+(-b)+' to':'Subtract '+b+' from'} both sides: ${a}x = y ${sg(b)} ${Math.abs(b)}`,`两边${b<0?'加 '+(-b):'减 '+b}：${a}x = y ${sg(b)} ${Math.abs(b)}`),S2(`Divide both sides by ${a}`,`两边除以 ${a}`)]})}
@@ -557,7 +557,7 @@ simp(lv){
  if(lv==2){let xs,ks,S,C;do{xs=Array.from({length:R(4,5)},()=>nz(-6,7));ks=Array.from({length:R(3,4)},()=>nz(-9,9));S=sum(xs);C=sum(ks)}while(!S);
   const ts=shuffle([...xs.map(c=>[c,1]),...ks.map(c=>[c,0])]);if(ts[0][0]<0)ts[0][0]=-ts[0][0];const xs2=ts.filter(t=>t[1]==1).map(t=>t[0]),ks2=ts.filter(t=>t[1]==0).map(t=>t[0]);S=sum(xs2);C=sum(ks2);if(!S)return G.simp(2);
   const e=poly(ts,v),r=poly([[S,1],[C,0]],v);
-  return{...base,q:[`Simplify&nbsp; ${e}`,`化简：${e}`],a:`${S}*${v}+(${C})`,terms:C?2:1,show:r,sol:[S2(`${v} terms: ${xs2.map(M).join(', ')} → ${M(S)}${v}`,`${v} 项：${xs2.map(M).join('，')} → ${M(S)}${v}`),S2(`Numbers: ${ks2.map(M).join(', ')} → ${M(C)}`,`常数项：${ks2.map(M).join('，')} → ${M(C)}`),r]}}
+  return{...base,q:[`Simplify&nbsp; ${e}`,`化简：${e}`],a:`${S}*${v}+(${C})`,terms:C?2:1,show:r,sol:[S2(`${v} terms: ${xs2.map(M).join(', ')} → ${poly([[S,1]],v)}`,`${v} 项：${xs2.map(M).join('，')} → ${poly([[S,1]],v)}`),S2(`Numbers: ${ks2.map(M).join(', ')} → ${M(C)}`,`常数项：${ks2.map(M).join('，')} → ${M(C)}`),r]}}
  let ts,A,S,C;do{ts=shuffle([...Array.from({length:3},()=>[nz(-6,7),2]),...Array.from({length:3},()=>[nz(-7,8),1]),...Array.from({length:2},()=>[nz(-9,9),0])]);A=sum(ts.filter(t=>t[1]==2).map(t=>t[0]));S=sum(ts.filter(t=>t[1]==1).map(t=>t[0]));C=sum(ts.filter(t=>t[1]==0).map(t=>t[0]))}while(!A||!S);
  const e=poly(ts,v),r=poly([[A,2],[S,1],[C,0]],v);
  return{...base,q:[`Simplify&nbsp; ${e}`,`化简：${e}`],a:`${A}*${v}^2+(${S})*${v}+(${C})`,terms:C?3:2,show:r,sol:[S2(`${v}<sup>2</sup>, ${v} and number terms are different kinds — collect each kind separately`,`${v}<sup>2</sup> 项、${v} 项和常数项不是同类项，分别合并`),S2(`${v}<sup>2</sup> terms → ${poly([[A,2]],v)};  ${v} terms → ${poly([[S,1]],v)};  numbers → ${M(C)}`,`${v}<sup>2</sup> 项 → ${poly([[A,2]],v)}；${v} 项 → ${poly([[S,1]],v)}；常数 → ${M(C)}`),r]}},
@@ -584,7 +584,7 @@ neg(lv){
  if(lv==2){const a=nz(-9,9),b=nz(-9,9),c=nz(-12,12),r=a*b+c,e=`${B(a)} × ${B(b)} + ${B(c)}`,sg=(a<0)==(b<0);
   return{q:[`Work out&nbsp; ${e}`,`计算：${e}`],a:r,sol:[S2(`Multiply first (BIDMAS): ${B(a)} × ${B(b)} = ${M(a*b)} — ${sg?'same signs give a positive':'different signs give a negative'}`,`先算乘法：${B(a)} × ${B(b)} = ${M(a*b)}（${sg?'同号得正':'异号得负'}）`),`${M(a*b)} + ${B(c)} = ${M(r)}`]}}
  const d=nz(2,6)*P([-1,1]),k=nz(-6,6),x=nz(-9,9),y=d*k-x,b=nz(-5,5),r=k-b*b,e=`(${M(x)} + ${B(y)}) ÷ ${B(d)} − ${B(b)}<sup>2</sup>`;
- return{q:[`Work out&nbsp; ${e}`,`计算：${e}`],a:r,sol:[S2(`Brackets first: ${M(x)} + ${B(y)} = ${M(d*k)}`,`先算括号：${M(x)} + ${B(y)} = ${M(d*k)}`),S2(`Indices next: ${B(b)}<sup>2</sup> = ${b*b} (a negative squared is positive)`,`再算乘方：${B(b)}<sup>2</sup> = ${b*b}（负数的平方是正数）`),S2(`Divide: ${M(d*k)} ÷ ${B(d)} = ${M(k)}`,`除法：${M(d*k)} ÷ ${B(d)} = ${M(k)}`),`${M(k)} − ${b*b} = ${M(r)}`]}},
+ return{q:[`Work out&nbsp; ${e}`,`计算：${e}`],a:r,sol:[S2(`Brackets first: ${M(x)} + ${B(y)} = ${M(d*k)}`,`先算括号：${M(x)} + ${B(y)} = ${M(d*k)}`),S2(`Indices next: ${B(b)}<sup>2</sup> = ${b*b}${b<0?' (a negative squared is positive)':''}`,`再算乘方：${B(b)}<sup>2</sup> = ${b*b}${b<0?'（负数的平方是正数）':''}`),S2(`Divide: ${M(d*k)} ÷ ${B(d)} = ${M(k)}`,`除法：${M(d*k)} ÷ ${B(d)} = ${M(k)}`),`${M(k)} − ${b*b} = ${M(r)}`]}},
 frac(lv){
  const cp=d=>{let a;do a=R(1,d-1);while(gcd(a,d)>1);return a};
  let b,d,op,w=0;
@@ -665,9 +665,9 @@ expand(lv){
  if(it3==2){let a,b,c,d,sg,X2,X1,X0;do{a=nz(-7,7);b=nz(-7,7);c=nz(-7,7);d=nz(-7,7);sg=P([1,-1]);X2=1+sg;X1=a+b+sg*(c+d);X0=a*b+sg*c*d}while(!X1&&!X0);
   const e=`(${poly([[1,1],[a,0]])})(${poly([[1,1],[b,0]])}) ${sg<0?'−':'+'} (${poly([[1,1],[c,0]])})(${poly([[1,1],[d,0]])})`,res=poly([[X2,2],[X1,1],[X0,0]]);
   return{...base,q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],a:`(x+(${a}))*(x+(${b}))+(${sg})*(x+(${c}))*(x+(${d}))`,terms:[X2,X1,X0].filter(Boolean).length,show:res,sol:[S2(`First product: ${poly([[1,2],[a+b,1],[a*b,0]])}`,`第一个乘积：${poly([[1,2],[a+b,1],[a*b,0]])}`),S2(`Second product: ${poly([[1,2],[c+d,1],[c*d,0]])}${sg<0?' — the minus changes every sign of it':''}`,`第二个乘积：${poly([[1,2],[c+d,1],[c*d,0]])}${sg<0?'——前面的减号要改变它每一项的符号':''}`),res]}}
- if(it3==3){const a=nz(-9,9),sg=a<0?'−':'+',A=Math.abs(a),e=`(${poly([[1,1],[a,0]])})<sup>2</sup>`,res=poly([[1,2],[2*a,1],[a*a,0]]);return{...base,q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],a:`(x+(${a}))^2`,terms:3,show:res,sol:[S2(`(x ${sg} ${A})² means (x ${sg} ${A})(x ${sg} ${A}) — it is NOT x² + ${a*a}`,`(x ${sg} ${A})² 是两个括号相乘，不是 x² + ${a*a}`),`x² ${sg} ${A}x ${sg} ${A}x + ${a*a}`,res]}}
+ if(it3==3){const a=nz(-9,9),sg=a<0?'−':'+',A=Math.abs(a),e=`(${poly([[1,1],[a,0]])})<sup>2</sup>`,res=poly([[1,2],[2*a,1],[a*a,0]]);return{...base,q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],a:`(x+(${a}))^2`,terms:3,show:res,sol:[S2(`(x ${sg} ${A})² means (x ${sg} ${A})(x ${sg} ${A}) — it is NOT x² + ${a*a}`,`(x ${sg} ${A})² 是两个括号相乘，不是 x² + ${a*a}`),`x² ${sg} ${A==1?'':A}x ${sg} ${A==1?'':A}x + ${a*a}`,res]}}
  const a=nz(-7,7),b=nz(-7,7),e=`(${poly([[1,1],[a,0]])})(${poly([[1,1],[b,0]])})`,res=poly([[1,2],[a+b,1],[a*b,0]]);
- return{...base,q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],a:`(x+(${a}))*(x+(${b}))`,terms:a+b?3:2,show:res,sol:[S2('Multiply every term in the first bracket by every term in the second (grid or FOIL)','第一个括号的每一项乘第二个括号的每一项（表格法或 FOIL）'),`x × x = x<sup>2</sup>,  x × ${B(b)} = ${poly([[b,1]])},  ${B(a)} × x = ${poly([[a,1]])},  ${B(a)} × ${B(b)} = ${M(a*b)}`,S2(`Collect the x terms: ${M(a)} ${b<0?'−':'+'} ${Math.abs(b)} = ${M(a+b)}`,`合并 x 项：${M(a+b)}x`),res]}},
+ return{...base,q:[`Expand and simplify&nbsp; ${e}`,`展开并化简：${e}`],a:`(x+(${a}))*(x+(${b}))`,terms:a+b?3:2,show:res,sol:[S2('Multiply every term in the first bracket by every term in the second (grid or FOIL)','第一个括号的每一项乘第二个括号的每一项（表格法或 FOIL）'),`x × x = x<sup>2</sup>,  x × ${B(b)} = ${poly([[b,1]])},  ${B(a)} × x = ${poly([[a,1]])},  ${B(a)} × ${B(b)} = ${M(a*b)}`,S2(`Collect the x terms: ${M(a)} ${b<0?'−':'+'} ${Math.abs(b)} = ${M(a+b)}`,`合并 x 项：${poly([[a+b,1]])}`),res]}},
 factor(lv){
  let p,q;do{p=R(1,lv==3?4:5);q=nz(-9,9)}while(gcd(p,q)>1);
  if(lv<3){const h=lv==1?R(2,6):R(3,12);if(lv==2&&q>0&&R(0,1))q=-q;const inner=poly([[p,1],[q,0]]),e=poly([[h*p,1],[h*q,0]]);
@@ -685,13 +685,13 @@ eq(lv){
   const L=`${a}(${poly([[1,1],[b,0]])}) − ${c}(${d} − x)`,Rr=`${e}(${poly([[1,1],[f,0]])})${g?(g<0?' − ':' + ')+Math.abs(g):''}`,eq=`${L} = ${Rr}`,lhs=poly([[a+c,1],[a*b-c*d,0]]),rhs=poly([[e,1],[e*f+g,0]]);
   return{...base,q:[`Solve&nbsp; ${eq}`,`解方程：${eq}`],a:x,sol:[S2(`Expand the left side (−${c} × −x = +${c}x): ${lhs}`,`展开左边（−${c} × −x = +${c}x）：${lhs}`),S2(`Expand the right side: ${rhs}`,`展开右边：${rhs}`),S2(`Collect: ${poly([[X,1]])} = ${M(e*f+g-(a*b-c*d))}`,`移项合并：${poly([[X,1]])} = ${M(e*f+g-(a*b-c*d))}`),`x = ${M(x)}`]}}
  let a,c;do{a=R(2,9);c=R(2,9)}while(a==c);const b=nz(-12,12),d=a*x+b-c*x,k=Math.abs(a-c),e=`${poly([[a,1],[b,0]])} = ${poly([[c,1],[d,0]])}`;
- const s=a>c?[S2(`Subtract ${c}x from both sides: ${poly([[k,1],[b,0]])} = ${M(d)}`,`两边同时减 ${c}x：${poly([[k,1],[b,0]])} = ${M(d)}`),`${k}x = ${M(d-b)}`]:[S2(`Subtract ${a}x from both sides: ${M(b)} = ${poly([[k,1],[d,0]])}`,`两边同时减 ${a}x：${M(b)} = ${poly([[k,1],[d,0]])}`),`${k}x = ${M(b-d)}`];
+ const s=a>c?[S2(`Subtract ${c}x from both sides: ${poly([[k,1],[b,0]])} = ${M(d)}`,`两边同时减 ${c}x：${poly([[k,1],[b,0]])} = ${M(d)}`),`${k==1?'':k}x = ${M(d-b)}`]:[S2(`Subtract ${a}x from both sides: ${M(b)} = ${poly([[k,1],[d,0]])}`,`两边同时减 ${a}x：${M(b)} = ${poly([[k,1],[d,0]])}`),`${k==1?'':k}x = ${M(b-d)}`];
  return{...base,q:[`Solve&nbsp; ${e}`,`解方程：${e}`],a:x,sol:[S2('Get the x terms on one side (take away the smaller x term)','把 x 项移到一边（减去较小的 x 项）'),...s,`x = ${M(x)}`]}},
 seq(lv){
  const d=lv==3?nz(-6,6):R(2,7),a=R(-5,15),t=[0,1,2,3].map(i=>M(a+i*d)).join(', ');
  if(lv==1)return{q:[`Here are the first terms of a sequence:&nbsp; ${t}, …<br>Find the 10th term.`,`数列的前几项是：${t}, …  求第 10 项。`],a:a+9*d,sol:[S2(`The terms go up by ${d} each time`,`每次增加 ${d}`),S2(`10th term = first term + 9 × ${d} = ${M(a)} + ${9*d} = ${M(a+9*d)}`,`第 10 项 = 首项 + 9 × ${d} = ${M(a+9*d)}`)]};
  if(lv==3&&R(0,1)){const D=R(2,7),c=nz(-6,6),n=R(12,40),v=D*n+c,e=poly([[D,1],[c,0]],'n');
-  return{q:[`The nth term of a sequence is&nbsp; ${e}.<br>Which term has the value ${v}?`,`数列的通项是 ${e}，第几项等于 ${v}？`],a:n,h:S2('Type the position n','输入项数 n'),sol:[S2(`Solve ${e} = ${v}`,`解方程 ${e} = ${v}`),`${D}n = ${v-c}`,S2(`n = ${n}, so it is the ${n}th term`,`n = ${n}，是第 ${n} 项`)]}}
+  return{q:[`The nth term of a sequence is&nbsp; ${e}.<br>Which term has the value ${v}?`,`数列的通项是 ${e}，第几项等于 ${v}？`],a:n,h:S2('Type the position n','输入项数 n'),sol:[S2(`Solve ${e} = ${v}`,`解方程 ${e} = ${v}`),`${D}n = ${v-c}`,S2(`n = ${n}, so it is the ${n}${n%10==1&&n!=11?'st':n%10==2&&n!=12?'nd':n%10==3&&n!=13?'rd':'th'} term`,`n = ${n}，是第 ${n} 项`)]}}
  const e=poly([[d,1],[a-d,0]],'n');
  return{q:[`Find an expression for the nth term of the sequence&nbsp; ${t}, …`,`求数列 ${t}, … 的通项公式`],k:'expr',v:'n',a:`${d}*n+(${a-d})`,show:e,h:S2('Type it like 3n + 2','按 3n + 2 的格式输入'),sol:[S2(`The terms change by ${M(d)} each time, so the rule starts ${poly([[d,1]],'n')}`,`公差是 ${M(d)}，所以通项以 ${poly([[d,1]],'n')} 开头`),S2(`When n = 1, ${poly([[d,1]],'n')} = ${M(d)}, but the first term is ${M(a)}, so adjust by ${M(a-d)}`,`n = 1 时 ${poly([[d,1]],'n')} = ${M(d)}，首项是 ${M(a)}，所以要调整 ${M(a-d)}`),S2(`nth term = ${e}`,`通项 = ${e}`)]}},
 line(lv){
@@ -700,7 +700,7 @@ line(lv){
  const x1=R(-4,3),y1=R(-6,6),dx=R(1,4),x2=x1+dx,y2=y1+m*dx,pts=`(${M(x1)}, ${M(y1)}) and (${M(x2)}, ${M(y2)})`,ptz=`(${M(x1)}, ${M(y1)}) 和 (${M(x2)}, ${M(y2)})`;
  if(lv==2)return{q:[`Find the gradient of the line through ${pts}`,`求经过 ${ptz} 的直线的斜率`],a:m,sol:[S2('Gradient = change in y ÷ change in x','斜率 = y 的变化 ÷ x 的变化'),`= (${M(y2)} − ${B(y1)}) ÷ (${M(x2)} − ${B(x1)})`,`= ${M(y2-y1)} ÷ ${dx} = ${M(m)}`]};
  const C=y1-m*x1,e=poly([[m,1],[C,0]]);
- return{q:[`Find the equation of the straight line through ${pts}`,`求经过 ${ptz} 的直线方程`],k:'expr',v:'x',a:`${m}*x+(${C})`,show:'y = '+e,h:S2('Type it like y = 2x − 3','按 y = 2x − 3 的格式输入'),sol:[S2(`Gradient m = ${M(y2-y1)} ÷ ${dx} = ${M(m)}`,`斜率 m = ${M(y2-y1)} ÷ ${dx} = ${M(m)}`),S2(`Put (${M(x1)}, ${M(y1)}) into y = ${M(m)}x + c: ${M(y1)} = ${M(m)} × ${B(x1)} + c`,`把 (${M(x1)}, ${M(y1)}) 代入 y = ${M(m)}x + c`),`c = ${M(C)},  y = ${e}`]}},
+ return{q:[`Find the equation of the straight line through ${pts}`,`求经过 ${ptz} 的直线方程`],k:'expr',v:'x',a:`${m}*x+(${C})`,show:'y = '+e,h:S2('Type it like y = 2x − 3','按 y = 2x − 3 的格式输入'),sol:[S2(`Gradient m = ${M(y2-y1)} ÷ ${dx} = ${M(m)}`,`斜率 m = ${M(y2-y1)} ÷ ${dx} = ${M(m)}`),S2(`Put (${M(x1)}, ${M(y1)}) into y = ${poly([[m,1]])} + c: ${M(y1)} = ${M(m)} × ${B(x1)} + c`,`把 (${M(x1)}, ${M(y1)}) 代入 y = ${poly([[m,1]])} + c`),`c = ${M(C)},  y = ${e}`]}},
 ratio(lv){
  const cp=()=>{let a,b;do{a=R(1,9);b=R(1,9)}while(a==b||gcd(a,b)>1);return[a,b]};
  if(lv==1){const[a,b]=cp(),u=R(2,25)*P([1,2,5]),N=(a+b)*u,big=R(0,1),pt=big?Math.max(a,b):Math.min(a,b);
@@ -708,7 +708,7 @@ ratio(lv){
  if(lv==2){const r=[R(1,6),R(1,6),R(1,6)],u=R(3,20),N=sum(r)*u,i=R(0,2),nm=['Amy','Ben','Chloe'];
   return{q:[`Amy, Ben and Chloe share ${N} sweets in the ratio ${r.join(' : ')}.<br>How many sweets does ${nm[i]} get?`,`Amy、Ben、Chloe 按 ${r.join(' : ')} 分 ${N} 颗糖，${nm[i]} 分到几颗？`],a:r[i]*u,sol:[S2(`Total parts: ${r.join(' + ')} = ${sum(r)}`,`总份数：${sum(r)}`),S2(`One part: ${N} ÷ ${sum(r)} = ${u}`,`一份：${N} ÷ ${sum(r)} = ${u}`),`${nm[i]}: ${r[i]} × ${u} = ${r[i]*u}`]}}
  const[a,b]=cp(),lo=Math.min(a,b),hi=Math.max(a,b),u=R(2,12);
- return{q:[`The ratio of boys to girls in a club is ${lo} : ${hi}. There are ${(hi-lo)*u} more girls than boys.<br>How many children are in the club?`,`俱乐部男生与女生的比是 ${lo} : ${hi}，女生比男生多 ${(hi-lo)*u} 人。俱乐部一共有多少人？`],a:(lo+hi)*u,sol:[S2(`The difference is ${hi} − ${lo} = ${hi-lo} part(s), which is ${(hi-lo)*u} children`,`相差 ${hi-lo} 份，对应 ${(hi-lo)*u} 人`),S2(`One part = ${u}`,`一份 = ${u} 人`),S2(`Total = (${lo} + ${hi}) × ${u} = ${(lo+hi)*u}`,`总人数 = (${lo} + ${hi}) × ${u} = ${(lo+hi)*u}`)]}},
+ return{q:[`The ratio of boys to girls in a club is ${lo} : ${hi}. There are ${(hi-lo)*u} more girls than boys.<br>How many children are in the club?`,`俱乐部男生与女生的比是 ${lo} : ${hi}，女生比男生多 ${(hi-lo)*u} 人。俱乐部一共有多少人？`],a:(lo+hi)*u,sol:[S2(`The difference is ${hi} − ${lo} = ${hi-lo} ${hi-lo==1?'part':'parts'}, which is ${(hi-lo)*u} children`,`相差 ${hi-lo} 份，对应 ${(hi-lo)*u} 人`),S2(`One part = ${u}`,`一份 = ${u} 人`),S2(`Total = (${lo} + ${hi}) × ${u} = ${(lo+hi)*u}`,`总人数 = (${lo} + ${hi}) × ${u} = ${(lo+hi)*u}`)]}},
 prop(lv){
  if(lv==1){const u=R(12,95),n=R(3,8);let m;do m=R(2,15);while(m==n);const C=n*u/100,r=m*u/100;
   return{q:[`${n} pens cost £${money(C)}. How much do ${m} pens cost?`,`${n} 支笔 £${money(C)}，${m} 支笔多少钱？`],a:r,tol:.005,show:'£'+money(r),h:S2('Give the amount in pounds, e.g. 3.45','写出英镑金额，如 3.45'),sol:[S2(`Find one first: £${money(C)} ÷ ${n} = £${money(u/100)}`,`先求一支：£${money(C)} ÷ ${n} = £${money(u/100)}`),`${m} × £${money(u/100)} = £${money(r)}`]}}
@@ -980,10 +980,11 @@ function evx(h,v,x){let s=String(h),p;const fr=/<span class="fr"><i>((?:(?!<i>|<
  const r=E();if(i<s.length||!isFinite(r))bad();return r}
 const near=(a,b)=>Math.abs(a-b)<1e-6*Math.max(1,Math.abs(a));
 const fv=n=>{const r=Math.round(n);return near(n,r)?M(r):'≈ '+M(+n.toFixed(2))};
+const eqv=n=>{const t=fv(n);return t[0]=='≈'?t:'= '+t};
 const EQOP={'=':near,'&lt;':(a,b)=>a<b,'&gt;':(a,b)=>a>b,'≤':(a,b)=>a<=b+1e-9,'≥':(a,b)=>a>=b-1e-9};
 function checkSol(q){try{if(q.ai)return null;const body=q.q[0].replace(/^.*?&nbsp;/,'');
  if(q.t=='eq'||q.t=='fraceq'){const[l,r]=body.split(/=(?!")/).length==2?body.split(/=(?!")/):[];if(!r)return null;const a=evx(l,'x',q.a),b=evx(r,'x',q.a);if(!near(a,b))return null;
-  return S2(`Put x = ${M(q.a)} back into the original equation: left side = ${fv(a)}, right side = ${fv(b)}. They match ✓`,`把 x = ${M(q.a)} 代回原方程：左边 = ${fv(a)}，右边 = ${fv(b)}，两边相等 ✓`)}
+  return S2(`Put x = ${M(q.a)} back into the original equation: left side ${eqv(a)}, right side ${eqv(b)}. They match ✓`,`把 x = ${M(q.a)} 代回原方程：左边 ${eqv(a)}，右边 ${eqv(b)}，两边相等 ✓`)}
  if(q.t=='ineq'){const op=/&lt;|&gt;|≤|≥/,o=op.exec(body)[0],[l,r]=body.split(op),sh=String(q.show).replace(/</g,m=>'&lt;').replace(/>/g,'&gt;'),so=op.exec(sh)[0],n=evx(sh.split(op)[1],'x',0),up=so=='&gt;'||so=='≥',g=up?n+1:n-1,w=up?n-1:n+1;
   const a=evx(l,'x',g),b=evx(r,'x',g),c=evx(l,'x',w);if(!EQOP[o](a,b)||EQOP[o](c,b))return null;
   return S2(`Test a number inside the range, x = ${M(g)}: ${fv(a)} ${o} ${fv(b)} is true ✓. Test one outside, x = ${M(w)}: ${fv(c)} ${o} ${fv(b)} is false, as it should be ✓`,`取范围内的数 x = ${M(g)}：${fv(a)} ${o} ${fv(b)} 成立 ✓；再取范围外的数 x = ${M(w)}：${fv(c)} ${o} ${fv(b)} 不成立，说明范围正确 ✓`)}
@@ -1143,7 +1144,7 @@ const{figQ,figS}=(()=>{
  return{figQ:q=>safe(q,false),figS:q=>safe(q,true)}})();
 const enzh=p=>`${p[0]}<span class="zh">${p[1]}</span>`;
 function solHtml(q){const how=METHOD[q.t],chk=checkSol(q),w=!q.ai&&LS[q.t]?LS[q.t].w:null;
- return`${how?`<div class="how"><b>💡 解题思路 Method</b><p>${bi(how)}</p></div>`:''}${figS(q)}<p class="sth">分步解答 Step by step</p><ol>${(q.sol||[]).map(s=>`<li class="step">${Array.isArray(s)?bi(s):s}</li>`).join('')}</ol>${chk?`<div class="chk"><b>✅ 验算 Check</b><p>${bi(chk)}</p></div>`:''}${w&&w.length?`<div class="wch"><b>⚠️ 易错提醒 Watch out</b><p>${w.map(enzh).join('</p><p>')}</p></div>`:''}`}
+ return`${how?`<div class="how"><b>💡 解题思路 Method</b><p>${bi(how)}</p></div>`:''}${figS(q)}<p class="sth">分步解答 Step by step</p><ol>${(q.sol||[]).filter((s,i,a)=>!(i&&typeof s=='string'&&/^x = [−\d.]+$/.test(s)&&(Array.isArray(a[i-1])?a[i-1][0]:a[i-1]).endsWith(s))).map(s=>`<li class="step">${Array.isArray(s)?bi(s):s}</li>`).join('')}</ol>${chk?`<div class="chk"><b>✅ 验算 Check</b><p>${bi(chk)}</p></div>`:''}${w&&w.length?`<div class="wch"><b>⚠️ 易错提醒 Watch out</b><p>${w.map(enzh).join('</p><p>')}</p></div>`:''}`}
 // ---------- read aloud ----------
 var SAY=new Map(),sayN=0,sayOn=null;
 function canSay(){return'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!='undefined'}
